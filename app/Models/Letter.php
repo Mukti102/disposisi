@@ -17,4 +17,5 @@ class Letter extends Model
     {
         return $this->hasOne(Disposition::class);
     }
+    
 }

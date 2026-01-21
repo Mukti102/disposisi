@@ -2,8 +2,8 @@
     <div class="sidebar-logo">
         <div class="logo-header" data-background-color="dark">
             <a href="{{ route('dashboard') }}" class="logo">
-                <img src="{{ asset('storage/' . setting('site_logo')) }}" alt="navbar brand" class="navbar-brand"
-                    height="20" />
+                <img src="{{ asset('assets/Logo.png') }}" alt="navbar brand" class="navbar-brand"
+                    height="40" />
             </a>
             <div class="nav-toggle">
                 <button class="btn btn-toggle toggle-sidebar">
@@ -57,12 +57,12 @@
                 @endif
 
                 @if (auth()->user()->role == 'admin')
-                <li class="nav-item {{ setActive('settings.*') }}">
+                {{-- <li class="nav-item {{ setActive('settings.*') }}">
                     <a href="{{ route('settings.index') }}">
                         <i class="fas fa-cogs"></i>
                         <p>Pengaturan</p>
                     </a>
-                </li>
+                </li> --}}
                     
                 @endif
                 <li class="nav-item {{ setActive('profile.*') }}">

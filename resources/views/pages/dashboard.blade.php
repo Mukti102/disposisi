@@ -61,76 +61,78 @@
                 </div>
             </div>
         </div>
+    </div>
 
+
+
+    <div class="row">
         @if (auth()->user()->role == 'admin')
-            <div class="row">
-                {{-- TABEL PENGADAAN (Dilihat Semua Role, tapi isinya disaring di Controller) --}}
-                <div class="col-md-12">
-                    <div class="card card-round">
-                        <div class="card-header">
-                            <div class="card-head-row">
-                                <div class="card-title">Surat Yang Belum Di Disposisi</div>
-                                <div class="card-tools">
-                                    <a href="{{ route('letters.index') }}" class="btn btn-label-info btn-round btn-sm">
-                                        <span class="btn-label"><i class="fa fa-eye"></i></span> Lihat Semua
-                                    </a>
-                                </div>
+            {{-- TABEL PENGADAAN (Dilihat Semua Role, tapi isinya disaring di Controller) --}}
+            <div class="col-md-12 col-12">
+                <div class="card card-round">
+                    <div class="card-header">
+                        <div class="card-head-row ">
+                            <div class="card-title">Surat Yang Belum Di Disposisi</div>
+                            <div class="card-tools">
+                                <a href="{{ route('letters.index') }}" class="btn btn-label-info btn-round btn-sm">
+                                    <span class="btn-label"><i class="fa fa-eye"></i></span> Lihat Semua
+                                </a>
                             </div>
                         </div>
-                        <div class="card-body p-0">
-                            <div class="table-responsive">
-                                <table id="basic-datatables" class="table align-items-center mb-0">
-                                    <thead class="thead-light">
+                    </div>
+                    <div class="card-body p-0 mt-3">
+                        <div class="table-responsive">
+                            <table id="basic-datatables" class="table align-items-center mb-0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama</th>
+                                        <th>Nomor Surat</th>
+                                        <th>Perihal</th>
+                                        <th>Tipe</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($data['requests'] as $req)
                                         <tr>
-                                            <th>No</th>
-                                            <th>Nama</th>
-                                            <th>Nomor Surat</th>
-                                            <th>Perihal</th>
-                                            <th>Tipe</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse ($data['requests'] as $req)
-                                            <tr>
-                                                <td>{{ $loop->iteration }}</td>
-                                                <td><strong>{{ $req->user->name }}</strong></td>
-                                                <td>{{ $req->nomor_surat }}</td>
-                                                <td>{{ $req->perihal }}</td>
-                                                <td>
-                                                    @if ($req->is_undangan == 1)
-                                                        <span class="badge bg-success">
-                                                            Undangan
-                                                        </span>
-                                                    @else
-                                                        <span class="badge bg-success">
-                                                            Surat
-                                                        </span>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    <span class="badge badge-warning">
-                                                        {{ ucfirst($req->status) }}
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td><strong>{{ $req->user->name }}</strong></td>
+                                            <td>{{ $req->nomor_surat }}</td>
+                                            <td>{{ $req->perihal }}</td>
+                                            <td>
+                                                @if ($req->is_undangan == 1)
+                                                    <span class="badge bg-success">
+                                                        Undangan
                                                     </span>
-                                                </td>
-                                            </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="5" class="text-center">Belum ada data pengajuan.</td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
+                                                @else
+                                                    <span class="badge bg-success">
+                                                        Surat
+                                                    </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-warning">
+                                                    {{ ucfirst($req->status) }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center">Belum ada data pengajuan.</td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         @endif
-
+    </div>
+    <div class="row">
         @if (auth()->user()->role == 'user')
-            <div class="row">
-                <div class="col-md-12">
+                <div class="col-md-12 col-12">
                     <div class="card card-round">
                         <div class="card-header">
                             <div class="card-head-row">
@@ -176,7 +178,7 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    @if ($disposisi->pivot->done)
+                                                    @if (!$disposisi->pivot->done)
                                                         <span class="badge badge-warning">
                                                             Disposisi
                                                         </span>
@@ -198,7 +200,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
         @endif
     </div>
 @endsection

@@ -20,7 +20,8 @@ class DashboardController extends Controller
             ];
         } else {
             $data = [
-                'dispositions' => $auth->dispositions,
+                // 'dispositions' => $auth->dispositions,
+                'dispositions' => $auth->dispositions()->wherePivot('done',false)->get(),
                 'total_surat' => Letter::where('user_id', $auth->id)->get(),
             ];
         }

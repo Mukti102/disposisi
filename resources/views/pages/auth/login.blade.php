@@ -7,6 +7,7 @@
     <title>Login | {{ setting('site_name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('assets/Logo.png') }}">
 
     <style>
         body {
@@ -22,15 +23,11 @@
 
             <div class="flex flex-col space-y-2 text-center">
                 <div
-                    class="mx-auto h-10 w-10 rounded-lg bg-zinc-900 dark:bg-zinc-50 flex items-center justify-center mb-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white dark:text-black" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
+                    class="mx-auto h-10 w-12 rounded-lg flex items-center justify-center mb-2">
+                    <img class="w-full h-full object-cover" src="{{ asset('assets/Logo.png') }}" alt="">
                 </div>
                 <h1 class="text-2xl font-semibold tracking-tight">
-                    Selamat datang kembali
+                    Selamat datang
                 </h1>
                 <p class="text-sm text-zinc-500 dark:text-zinc-400">
                     Masukkan email dan password untuk masuk
@@ -55,10 +52,10 @@
                             <label for="password" class="text-sm font-medium leading-none">
                                 Password
                             </label>
-                            <a href="#"
+                            {{-- <a href="#"
                                 class="text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">
                                 Lupa password?
-                            </a>
+                            </a> --}}
                         </div>
                         <input type="password" id="password" name="password" placeholder="••••••••" required
                             class="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300">
@@ -86,7 +83,7 @@
                 Belum punya akun?
                 <a href="{{ route('register') }}"
                     class="underline underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-50 font-medium">
-                    Daftar gratis
+                    Buat Akun / Daftar
                 </a>
             </p>
         </div>

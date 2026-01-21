@@ -1,4 +1,4 @@
-<div class="main-header">
+<div class="main-header" >
      <div class="main-header-logo">
          <!-- Logo Header -->
          <div class="logo-header" data-background-color="dark">
@@ -20,8 +20,8 @@
          <!-- End Logo Header -->
      </div>
      <!-- Navbar Header -->
-     <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
-         <div class="container-fluid">
+     <nav class="navbar   navbar-header navbar-header-transparent navbar-expand-lg border-bottom" data-background-color="dark">
+         <div class="container-fluid" >
              <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
                  <div class="input-group">
                      <div class="input-group-prepend">
@@ -33,7 +33,7 @@
                  </div>
              </nav>
 
-             <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+             <ul class="navbar-nav   topbar-nav ms-md-auto align-items-center" >
                  <li class="nav-item topbar-icon dropdown hidden-caret d-flex d-lg-none">
                      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
                          aria-expanded="false" aria-haspopup="true">
@@ -113,7 +113,7 @@
                      </ul>
                  </li> --}}
 
-                 <li class="nav-item topbar-user dropdown hidden-caret">
+                 <li class="nav-item  topbar-user dropdown hidden-caret">
                      <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#"
                          aria-expanded="false">
                          <div class="avatar-sm">
@@ -122,22 +122,22 @@
                             @endphp
                              <img src="{{$avatar ? asset('storage/' . $avatar) : '/assets/img/profile.jpg'}}" alt="..." class="avatar-img rounded-circle" />
                          </div>
-                         <span class="profile-username">
+                         <span class="profile-username ">
                              <span class="op-7">Hi,</span>
                              <span class="fw-bold">{{ auth()->user()->name }}</span>
                          </span>
                      </a>
-                     <ul class="dropdown-menu dropdown-user animated fadeIn">
-                         <div class="dropdown-user-scroll scrollbar-outer">
+                     <ul class="dropdown-menu  dropdown-user animated fadeIn">
+                         <div class="dropdown-user-scroll  scrollbar-outer">
                              <li>
                                  <div class="user-box">
                                      <div class="avatar-lg">
                                          <img src="{{$avatar ? asset('storage/' . $avatar) : '/assets/img/profile.jpg'}}" alt="image profile"
                                              class="avatar-img rounded" />
                                      </div>
-                                     <div class="u-text">
+                                     <div class="u-text text-white">
                                          <h4>{{ auth()->user()->name }}</h4>
-                                         <p class="text-muted">{{ auth()->user()->email }}</p>
+                                         <p class="text-white">{{ auth()->user()->email }}</p>
                                          <a href="{{ route('profile.edit') }}"
                                              class="btn btn-xs btn-secondary btn-sm">View
                                              Profile</a>
@@ -147,7 +147,7 @@
                              <li>
                                  <div class="dropdown-divider"></div>
                                  <a class="dropdown-item" href="{{ route('profile.edit') }}">My Profile</a>
-                                 <a class="dropdown-item" href="">Setting</a>
+                                 {{-- <a class="dropdown-item" href="{{route('settings.index')}}">Setting</a> --}}
                                  <div class="dropdown-divider"></div>
                                  <form action="{{ route('logout') }}" method="POST">
                                      @csrf

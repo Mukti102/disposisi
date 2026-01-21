@@ -5,7 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>Disposisi</title>
     <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
-    <link rel="icon" href="Logo" type="image/x-icon" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/Logo.png') }}">
+
     @include('includes.styles')
     @toastifyCss
 </head>
@@ -28,10 +29,10 @@
                     @yield('content')
                 </div>
             </div>
-            @include('partials.footer')
+            {{-- @include('partials.footer') --}}
         </div>
 
-       @include('partials.custom')
+        {{-- @include('partials.custom') --}}
     </div>
     @toastifyJs
     @include('includes.scripts')

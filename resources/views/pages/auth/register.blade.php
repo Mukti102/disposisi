@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun | {{ setting('site_name') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/Logo.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -21,13 +22,8 @@
         <div class="w-full max-w-[450px] space-y-6">
 
             <div class="flex flex-col space-y-2 text-center">
-                <div
-                    class="mx-auto h-10 w-10 rounded-lg bg-zinc-900 dark:bg-zinc-50 flex items-center justify-center mb-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white dark:text-black" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                    </svg>
+                <div class="mx-auto h-10 w-12 rounded-lg flex items-center justify-center mb-2">
+                    <img class="w-full h-full object-cover" src="{{ asset('assets/Logo.png') }}" alt="">
                 </div>
                 <h1 class="text-2xl font-semibold tracking-tight">
                     Buat akun baru
@@ -79,7 +75,8 @@
                         <label for="password_confirmation" class="text-sm font-medium leading-none">
                             Konfirmasi Password
                         </label>
-                        <input type="password" id="password_confirmation" name="password_confirmation" placeholder="••••••••" required
+                        <input type="password" id="password_confirmation" name="password_confirmation"
+                            placeholder="••••••••" required
                             class="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300">
                     </div>
 
